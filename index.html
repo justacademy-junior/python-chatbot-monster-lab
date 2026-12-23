@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Projects for Students: Build a Simple Chatbot Using Python</title>
+<meta name="description" content="A fun, interactive page where students meet a talking chat monster and learn how to build a simple chatbot using Python.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1b4e;--sky:#e9e4ff;--sun:#ffd84d;--white:#fff;--pet:#4be3b0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--sky);color:var(--ink);line-height:1.65;background-image:radial-gradient(#c9bdf7 2px,transparent 2px);background-size:28px 28px}
+h1,h2,h3,.logo{font-family:"Baloo 2",cursive;line-height:1.15}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #6c3bff;outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;padding:12px 0}
+header .wrap,footer nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:1.5rem;color:var(--sun);text-decoration:none}
+header nav a{margin-left:18px;font-weight:800;text-decoration:none}
+header nav a:hover{color:var(--sun)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:60px 0}
+h1{font-size:clamp(2.1rem,5vw,3.7rem)}
+.hero p{font-size:1.15rem;max-width:34rem;margin:16px 0 26px}
+.btn{display:inline-block;font:800 1rem Nunito,sans-serif;padding:13px 24px;border:3px solid var(--ink);border-radius:40px;background:var(--sun);color:var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;cursor:pointer;margin:0 10px 12px 0}
+.btn.alt{background:var(--white)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.stage{text-align:center}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:28px 28px 28px 4px;padding:14px 18px;font-weight:800;min-height:76px;margin-bottom:34px}
+.monster{width:min(250px,70vw);aspect-ratio:1;margin:auto;position:relative;background:var(--pet);border:4px solid var(--ink);border-radius:48% 52% 40% 44%/55% 58% 38% 40%;box-shadow:10px 10px 0 var(--ink);transition:background .3s;animation:bob 3s ease-in-out infinite;cursor:pointer}
+.monster:before,.monster:after{content:"";position:absolute;top:-22px;width:30px;height:44px;background:var(--sun);border:4px solid var(--ink);border-radius:50% 50% 0 0}
+.monster:before{left:22%;rotate:-25deg}
+.monster:after{right:22%;rotate:25deg}
+.eye{position:absolute;top:24%;width:27%;height:27%;background:#fff;border:4px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.eye.l{left:19%}.eye.r{right:19%}
+.pupil{width:44%;height:44%;background:var(--ink);border-radius:50%}
+.mouth{position:absolute;left:32%;bottom:18%;width:36%;height:12%;background:var(--ink);border-radius:8px 8px 60px 60px}
+.talk .mouth{animation:talk .22s 6 alternate}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes talk{to{height:25%}}
+section{padding:46px 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);margin-bottom:8px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:22px;box-shadow:8px 8px 0 var(--ink);min-width:0}
+.pick button,.chips button{font:800 .95rem Nunito,sans-serif;color:var(--ink);border:3px solid var(--ink);border-radius:30px;background:#fff;padding:7px 14px;margin:0 6px 8px 0;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--pet)}
+input{font:500 1rem Nunito,sans-serif;width:100%;padding:11px 14px;border:3px solid var(--ink);border-radius:14px}
+label{font-weight:800;display:block;margin:8px 0 4px}
+#log{height:270px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px;margin-bottom:12px}
+.msg{max-width:85%;padding:9px 14px;border-radius:18px;background:var(--sky);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--sun)}
+form{display:flex;gap:8px;margin-top:6px}
+form .btn{margin:0;padding:9px 18px}
+pre{background:var(--ink);color:#d9ffef;border-radius:16px;padding:16px;overflow:auto;font-size:.85rem;margin-top:14px}
+.stars{font-weight:800;margin-top:10px}
+details{background:#fff;border:3px solid var(--ink);border-radius:22px 22px 22px 4px;padding:14px 20px;margin:12px 0;max-width:720px}
+details:nth-of-type(even){margin-left:auto;border-radius:22px 22px 4px 22px;background:var(--sun)}
+summary{font:800 1.2rem "Baloo 2",cursive;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:26px}
+.card{display:block;text-decoration:none;background:var(--c);border:4px solid var(--ink);border-radius:30px 8px 30px 8px;padding:24px;box-shadow:7px 7px 0 var(--ink);transition:transform .2s}
+.card:hover{transform:rotate(-2deg) scale(1.03)}
+.card span{font-size:2.4rem;display:block}
+.card h3{font-size:1.45rem;margin:6px 0}
+.card b{display:inline-block;margin-top:12px;border-bottom:3px solid}
+footer{background:var(--ink);color:#fff;padding:44px 0 24px;margin-top:40px;border-radius:50% 50% 0 0/40px 40px 0 0}
+footer nav{justify-content:center;gap:22px;margin:18px 0}
+footer .wrap{text-align:center}
+@media(max-width:760px){.hero,.lab{grid-template-columns:1fr}header nav a{margin:0 12px 0 0}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">👾 Chatter Monster Lab</a>
+  <nav>
+    <a href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener">Free demo</a>
+    <a href="https://justacademyjunior.com/courses/python-programming" target="_blank" rel="noopener">Python course</a>
+    <a href="https://justacademyjunior.com/contact" target="_blank" rel="noopener">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Python Projects for Students: Build a Simple Chatbot Using Python</h1>
+      <p>Meet your chat monster. Give it a name, pick its mood, talk to it and peek at the Python that helps a bot answer back.</p>
+      <a class="btn" href="#lab">Wake up my monster</a>
+      <a class="btn alt" href="https://justacademyjunior.com/blog/python-projects-for-students-build-a-simple-chatbot-using-python" target="_blank" rel="noopener">Read the chatbot blog</a>
+    </div>
+    <div class="stage">
+      <div class="bubble" id="say" aria-live="polite">Psst! Tap me or say hello below.</div>
+      <div class="monster" id="monster" role="button" tabindex="0" aria-label="Tap the monster to hear a joke">
+        <div class="eye l"><div class="pupil"></div></div>
+        <div class="eye r"><div class="pupil"></div></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="lab">
+    <h2>Play in the chatbot lab</h2>
+    <p>Can you discover all five secret words your monster understands?</p>
+    <div class="lab">
+      <div class="panel">
+        <div class="pick" id="pick">
+          <button type="button" data-mood="buddy" aria-pressed="true">🌈 Study buddy</button>
+          <button type="button" data-mood="pirate" aria-pressed="false">🏴‍☠️ Pirate</button>
+          <button type="button" data-mood="chef" aria-pressed="false">🍩 Chef</button>
+        </div>
+        <label for="name">Name your monster</label>
+        <input id="name" value="Zizi" maxlength="14">
+        <pre aria-label="Python code for your bot"><code id="code"></code></pre>
+      </div>
+      <div class="panel">
+        <div id="log" aria-live="polite"></div>
+        <div class="chips" id="chips">
+          <button type="button">hello</button>
+          <button type="button">joke</button>
+          <button type="button">python</button>
+        </div>
+        <form id="form">
+          <input id="text" aria-label="Your message" placeholder="Try: my name is Aanya" maxlength="80" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p class="stars" id="stars">Secret words found: ☆☆☆☆☆</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to build your own chatbot</h2>
+    <details open><summary>1. Listen</summary><p>Use <code>input()</code> so your bot can read what someone types. Save it in a variable.</p></details>
+    <details><summary>2. Look for clues</summary><p>Turn the message into small letters, then look for words such as hello or joke.</p></details>
+    <details><summary>3. Answer back</summary><p>Use <code>if</code>, <code>elif</code> and <code>else</code> to choose a reply. Always add one for messages the bot does not know.</p></details>
+    <details><summary>4. Keep chatting</summary><p>Put it all inside a <code>while</code> loop and stop when someone types bye.</p></details>
+  </section>
+
+  <section>
+    <h2>Choose your next adventure</h2>
+    <div class="cards">
+      <a class="card" style="--c:#4be3b0" href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener"><span>🎈</span><h3>Free demo class</h3><p>Try live coding and see if it feels fun.</p><b>Book my free demo</b></a>
+      <a class="card" style="--c:#ffd84d" href="https://justacademyjunior.com/courses/python-programming" target="_blank" rel="noopener"><span>🐍</span><h3>Python programming course</h3><p>Grow your Python skills one project at a time.</p><b>See the course</b></a>
+      <a class="card" style="--c:#ff9ccc" href="https://justacademyjunior.com/blog/python-projects-for-students-build-a-simple-chatbot-using-python" target="_blank" rel="noopener"><span>📖</span><h3>Chatbot guide</h3><p>Read how a simple chatbot comes to life.</p><b>Read the blog</b></a>
+      <a class="card" style="--c:#8fd3ff" href="https://justacademyjunior.com/programs" target="_blank" rel="noopener"><span>🚀</span><h3>All programs</h3><p>Find more things to learn and create.</p><b>Explore programs</b></a>
+      <a class="card" style="--c:#ffb27a" href="https://www.justacademy.co/course-detail/bangalore/python-training-in-bangalore" target="_blank" rel="noopener"><span>🏙️</span><h3>Python training in Bangalore</h3><p>For older learners who want trainer led training.</p><b>View the training</b></a>
+      <a class="card" style="--c:#c7b5ff" href="https://justacademyjunior.com/contact" target="_blank" rel="noopener"><span>💌</span><h3>Ready to begin?</h3><p>Ask your questions and take the next step.</p><b>Enroll now</b></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Every great bot starts with one hello 👋</h2>
+  <nav>
+    <a href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener">Free demo</a>
+    <a href="https://justacademyjunior.com/programs" target="_blank" rel="noopener">Programs</a>
+    <a href="https://justacademyjunior.com/courses/python-programming" target="_blank" rel="noopener">Python course</a>
+    <a href="https://justacademyjunior.com/blog/python-projects-for-students-build-a-simple-chatbot-using-python" target="_blank" rel="noopener">Blog</a>
+    <a href="https://www.justacademy.co/course-detail/bangalore/python-training-in-bangalore" target="_blank" rel="noopener">Bangalore training</a>
+    <a href="https://justacademyjunior.com/contact" target="_blank" rel="noopener">Contact</a>
+  </nav>
+  <p>Made for curious young coders.</p>
+</div></footer>
+
+<script>
+const moods = {
+  buddy:  {color:"#4be3b0", hello:"Hi friend! What shall we learn?", joke:"Why did the computer sneeze? It had a virus!", python:"Python is my favourite language to learn.", bye:"Bye! You did great today.", other:"I am still learning that. Try another word!"},
+  pirate: {color:"#ff8a3d", hello:"Ahoy, young coder!", joke:"Why are pirates great singers? They can hit the high Cs!", python:"Arr, Python be a treasure worth finding.", bye:"Fair winds, matey!", other:"That be a mystery to me. Try another word!"},
+  chef:   {color:"#ff6fb5", hello:"Welcome to my code kitchen!", joke:"Why did the egg hide? It was a little chicken!", python:"Python recipes are short and tasty.", bye:"Goodbye! Save me a slice.", other:"That is not on my menu yet. Try another word!"}
+};
+const $ = id => document.getElementById(id);
+const found = new Set();
+let mood = "buddy";
+const botName = () => $("name").value.trim() || "Zizi";
+
+function speak(text){
+  $("say").textContent = text;
+  const m = $("monster");
+  m.classList.remove("talk"); void m.offsetWidth; m.classList.add("talk");
+}
+function add(text, mine){
+  const d = document.createElement("div");
+  d.className = "msg" + (mine ? " me" : "");
+  d.textContent = text;
+  $("log").appendChild(d);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function showCode(){
+  const m = moods[mood], q = JSON.stringify;
+  $("code").textContent =
+`bot_name = ${q(botName())}
+message = input("You: ").lower()
+
+if "hello" in message:
+    print(bot_name, ${q(m.hello)})
+elif "joke" in message:
+    print(bot_name, ${q(m.joke)})
+else:
+    print(bot_name, ${q(m.other)})`;
+}
+function chat(raw){
+  const text = raw.trim();
+  if(!text) return;
+  add(text, true);
+  const low = text.toLowerCase();
+  const person = low.match(/my name is (\w+)/);
+  const key = person ? "name" : /\b(hello|hi|hey)\b/.test(low) ? "hello" : (low.match(/\b(joke|python|bye)\b/) || [])[1];
+  let reply = moods[mood].other;
+  if(person) reply = "Nice to meet you, " + person[1][0].toUpperCase() + person[1].slice(1) + "!";
+  else if(key) reply = moods[mood][key];
+  if(key) found.add(key);
+  add(botName() + ": " + reply);
+  speak(reply);
+  $("stars").textContent = "Secret words found: " + "★".repeat(found.size) + "☆".repeat(5 - found.size) + (found.size === 5 ? " You are a bot master!" : "");
+}
+$("form").addEventListener("submit", e => { e.preventDefault(); chat($("text").value); $("text").value = ""; });
+$("chips").addEventListener("click", e => { if(e.target.tagName === "BUTTON") chat(e.target.textContent); });
+$("pick").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  mood = b.dataset.mood;
+  document.querySelectorAll("#pick button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.documentElement.style.setProperty("--pet", moods[mood].color);
+  speak(moods[mood].hello);
+  showCode();
+});
+$("name").addEventListener("input", showCode);
+$("monster").addEventListener("click", () => speak(moods[mood].joke));
+$("monster").addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); speak(moods[mood].joke); } });
+document.addEventListener("pointermove", e => {
+  document.querySelectorAll(".pupil").forEach(p => {
+    const r = p.parentElement.getBoundingClientRect();
+    const a = Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2);
+    p.style.transform = `translate(${Math.cos(a)*11}px,${Math.sin(a)*11}px)`;
+  });
+});
+showCode();
+add("Zizi: Say hello, ask for a joke or tell me your name.");
+</script>
+</body>
+</html>
